@@ -1,0 +1,49 @@
+﻿using DevLearning.Domain.Entities;
+using DevLearning.Domain.Interfaces;
+using DevLearning.Infrastructure.Context;
+using Microsoft.EntityFrameworkCore;
+
+namespace DevLearning.Infrastructure.Repositories
+{
+    public class UserRepository : IUserRepository
+    {
+        ApplicationDbContext _context;
+
+        public UserRepository(ApplicationDbContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<UserEntity> Create(UserEntity userEntity)
+        {
+            _context.Users.Add(userEntity);
+            await _context.SaveChangesAsync();
+            return userEntity;
+        }
+
+        public async Task<UserEntity> Delete(UserEntity userEntity)
+        {
+            _context.Remove(userEntity);
+            await _context.SaveChangesAsync();
+            return userEntity;
+        }
+
+        public async Task<UserEntity> GetById(Guid id)
+        {
+            return await _context.Users.FindAsync(id)
+                ?? throw new ArgumentNullException(nameof(id), "Id can't be null");
+        }
+
+        public async Task<IEnumerable<UserEntity>> GetUsers()
+        {
+            return await _context.Users.ToListAsync();
+        }
+
+        public async Task<UserEntity> Update(UserEntity userEntity)
+        {
+            _context.Update(userEntity);
+            await _context.SaveChangesAsync();
+            return userEntity;
+        }
+    }
+}

@@ -1,0 +1,17 @@
+C:\Dev\DevLearning\DevLearning.Infrastructure\bin\Debug\net8.0\DevLearning.Infrastructure.deps.json
+C:\Dev\DevLearning\DevLearning.Infrastructure\bin\Debug\net8.0\DevLearning.Infrastructure.runtimeconfig.json
+C:\Dev\DevLearning\DevLearning.Infrastructure\bin\Debug\net8.0\DevLearning.Infrastructure.dll
+C:\Dev\DevLearning\DevLearning.Infrastructure\bin\Debug\net8.0\DevLearning.Infrastructure.pdb
+C:\Dev\DevLearning\DevLearning.Infrastructure\bin\Debug\net8.0\DevLearning.Domain.dll
+C:\Dev\DevLearning\DevLearning.Infrastructure\bin\Debug\net8.0\DevLearning.Domain.pdb
+C:\Dev\DevLearning\DevLearning.Infrastructure\obj\Debug\net8.0\DevLearning.Infrastructure.csproj.AssemblyReference.cache
+C:\Dev\DevLearning\DevLearning.Infrastructure\obj\Debug\net8.0\DevLearning.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Dev\DevLearning\DevLearning.Infrastructure\obj\Debug\net8.0\DevLearning.Infrastructure.AssemblyInfoInputs.cache
+C:\Dev\DevLearning\DevLearning.Infrastructure\obj\Debug\net8.0\DevLearning.Infrastructure.AssemblyInfo.cs
+C:\Dev\DevLearning\DevLearning.Infrastructure\obj\Debug\net8.0\DevLearning.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Dev\DevLearning\DevLearning.Infrastructure\obj\Debug\net8.0\DevLearn.9C605CB9.Up2Date
+C:\Dev\DevLearning\DevLearning.Infrastructure\obj\Debug\net8.0\DevLearning.Infrastructure.dll
+C:\Dev\DevLearning\DevLearning.Infrastructure\obj\Debug\net8.0\refint\DevLearning.Infrastructure.dll
+C:\Dev\DevLearning\DevLearning.Infrastructure\obj\Debug\net8.0\DevLearning.Infrastructure.pdb
+C:\Dev\DevLearning\DevLearning.Infrastructure\obj\Debug\net8.0\DevLearning.Infrastructure.genruntimeconfig.cache
+C:\Dev\DevLearning\DevLearning.Infrastructure\obj\Debug\net8.0\ref\DevLearning.Infrastructure.dll

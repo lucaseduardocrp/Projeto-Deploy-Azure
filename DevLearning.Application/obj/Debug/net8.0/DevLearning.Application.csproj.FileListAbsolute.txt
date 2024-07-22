@@ -1,0 +1,15 @@
+C:\Dev\DevLearning\DevLearning.Application\bin\Debug\net8.0\DevLearning.Application.deps.json
+C:\Dev\DevLearning\DevLearning.Application\bin\Debug\net8.0\DevLearning.Application.dll
+C:\Dev\DevLearning\DevLearning.Application\bin\Debug\net8.0\DevLearning.Application.pdb
+C:\Dev\DevLearning\DevLearning.Application\bin\Debug\net8.0\DevLearning.Domain.dll
+C:\Dev\DevLearning\DevLearning.Application\bin\Debug\net8.0\DevLearning.Domain.pdb
+C:\Dev\DevLearning\DevLearning.Application\obj\Debug\net8.0\DevLearning.Application.csproj.AssemblyReference.cache
+C:\Dev\DevLearning\DevLearning.Application\obj\Debug\net8.0\DevLearning.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Dev\DevLearning\DevLearning.Application\obj\Debug\net8.0\DevLearning.Application.AssemblyInfoInputs.cache
+C:\Dev\DevLearning\DevLearning.Application\obj\Debug\net8.0\DevLearning.Application.AssemblyInfo.cs
+C:\Dev\DevLearning\DevLearning.Application\obj\Debug\net8.0\DevLearning.Application.csproj.CoreCompileInputs.cache
+C:\Dev\DevLearning\DevLearning.Application\obj\Debug\net8.0\DevLearn.B0EEADE7.Up2Date
+C:\Dev\DevLearning\DevLearning.Application\obj\Debug\net8.0\DevLearning.Application.dll
+C:\Dev\DevLearning\DevLearning.Application\obj\Debug\net8.0\refint\DevLearning.Application.dll
+C:\Dev\DevLearning\DevLearning.Application\obj\Debug\net8.0\DevLearning.Application.pdb
+C:\Dev\DevLearning\DevLearning.Application\obj\Debug\net8.0\ref\DevLearning.Application.dll
