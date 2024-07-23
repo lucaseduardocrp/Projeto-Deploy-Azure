@@ -1,4 +1,4 @@
-﻿using DevLearning.Application.DTOs;
+﻿using DevLearning.Application.DTOs.Question;
 using DevLearning.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
@@ -62,11 +62,9 @@ namespace DevLearning.API.Controllers
         [HttpDelete("{id:int}")]
         public async Task<ActionResult> Delete(int id)
         {
-            var question = await _questionService.GetQuestionById(id);
+            var question = await _questionService.Delete(id);
 
             if (question == null) return NotFound();
-
-            await _questionService.Delete(id);
 
             return Ok(question);
         }

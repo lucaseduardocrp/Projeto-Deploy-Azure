@@ -28,15 +28,14 @@ namespace DevLearning.Infrastructure.Repositories
             return questionEntity;
         }
 
-        public async Task<QuestionEntity> GetQuestionById(int id)
+        public async Task<QuestionEntity?> GetQuestionById(int id)
         {
-            return await _context.Questions.FindAsync(id)
-                ?? throw new ArgumentNullException(nameof(id), "Id can't be null");
+            return await _context.Questions.Include(x => x.Answers).FirstOrDefaultAsync(x => x.Id == id);
         }
 
         public async Task<IEnumerable<QuestionEntity>> GetQuestions()
         {
-            return await _context.Questions.ToListAsync();
+            return await _context.Questions.Include(x => x.Answers).ToListAsync();
         }
 
         public async Task<QuestionEntity> Update(QuestionEntity questionEntity)

@@ -1,9 +1,9 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
-namespace DevLearning.Application.DTOs
+namespace DevLearning.Application.DTOs.Question
 {
-    public class QuestionDto
+    public class QuestionResponseDto
     {
         public int Id { get; set; }
 

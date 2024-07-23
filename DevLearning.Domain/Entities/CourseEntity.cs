@@ -20,36 +20,5 @@
         public CategoryEntity? Category { get; private set; }
         public Guid UserId { get; private set; }
         public ICollection<UserEntity> Users { get; private set; }
-
-        public CourseEntity(int id, string name, ICollection<string> tags, Dificulty dificulty,
-            int currentPerformance = 0, bool finished = false)
-        {
-            this.Id = id;
-            Finished = finished;
-            Name = name;
-            Tags = tags;
-            Dificulty = dificulty;
-            CurrentPerformance = currentPerformance;
-        }
-
-        public CourseEntity(string name, ICollection<string> tags, Dificulty dificulty,
-            int currentPerformance = 0, bool finished = false)
-        {
-            Finished = finished;
-            Name = name;
-            Tags = tags;
-            Dificulty = dificulty;
-            CurrentPerformance = currentPerformance;
-        }
-
-        public void Update(string name, ICollection<string> tags, Dificulty dificulty,
-            int currentPerformance, bool finished)
-        {
-            Name = name;
-            Tags = tags;
-            Dificulty = dificulty;
-            CurrentPerformance = currentPerformance;
-            Finished = finished;
-        }
     }
 }

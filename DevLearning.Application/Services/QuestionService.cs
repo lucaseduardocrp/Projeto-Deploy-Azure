@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using DevLearning.Application.DTOs;
+using DevLearning.Application.DTOs.Question;
 using DevLearning.Application.Interfaces;
 using DevLearning.Domain.Entities;
 using DevLearning.Domain.Interfaces;
@@ -23,22 +23,27 @@ namespace DevLearning.Application.Services
             await _questionRepository.Create(questionEntity);
         }
 
-        public async Task Delete(int id)
+        public async Task<QuestionResponseDto> Delete(int id)
         {
             var questionEntity = await _questionRepository.GetQuestionById(id);
+         
+            if(questionEntity is null) return default!;
+
             await _questionRepository.Delete(questionEntity);
+
+            return _mapper.Map<QuestionResponseDto>(questionEntity);
         }
 
-        public async Task<QuestionDto> GetQuestionById(int id)
+        public async Task<QuestionResponseDto> GetQuestionById(int id)
         {
             var questionEntity = await _questionRepository.GetQuestionById(id);
-            return _mapper.Map<QuestionDto>(questionEntity);
+            return _mapper.Map<QuestionResponseDto>(questionEntity);
         }
 
-        public async Task<IEnumerable<QuestionDto>> GetQuestions()
+        public async Task<IEnumerable<QuestionResponseDto>> GetQuestions()
         {
             var questionEntity = await _questionRepository.GetQuestions();
-            return _mapper.Map<IEnumerable<QuestionDto>>(questionEntity);
+            return _mapper.Map<IEnumerable<QuestionResponseDto>>(questionEntity);
         }
 
         public async Task Update(QuestionDto questionDto)
