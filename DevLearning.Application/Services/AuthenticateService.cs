@@ -21,16 +21,16 @@ namespace DevLearning.Infrastructure.Identity
 
         public async Task<bool> Authenticate(string email, string password)
         {
-            var user = await _userRepository.GetUsers(x => x.Email.ToLower() == email.ToLower());
+            var user = await _userRepository.GetByEmail(email);
 
-            if (user.Any()) return false;
+            if (user == null) return false;
 
-            var hmac = new HMACSHA256(user.FirstOrDefault()!.PasswordSalt!);
+            var hmac = new HMACSHA256(user.PasswordSalt!);
             var computedHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(password));
 
             for (int x = 0; x < computedHash.Length; x++)
             {
-                if (computedHash[x] != user.FirstOrDefault()?.PasswordHash[x]) return false;
+                if (computedHash[x] != user.PasswordHash![x]) return false;
             }
 
             return true;

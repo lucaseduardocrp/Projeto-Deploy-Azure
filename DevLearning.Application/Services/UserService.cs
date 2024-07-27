@@ -24,7 +24,7 @@ namespace DevLearning.Application.Services
         {
             var userEntity = _mapper.Map<UserEntity>(registerDto);
 
-            if (userEntity != null) 
+            if (registerDto.Password != null) 
             {
                 var hmac = new HMACSHA256();
                 byte[] passwordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(registerDto.Password));

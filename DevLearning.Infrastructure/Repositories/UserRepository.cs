@@ -37,7 +37,7 @@ namespace DevLearning.Infrastructure.Repositories
         
         public async Task<UserEntity> GetByEmail(string email)
         {
-            return await _context.Users.FindAsync(email)
+            return await _context.Users.FirstOrDefaultAsync(user => user.Email == email)
                 ?? throw new ArgumentNullException(nameof(email), "Email can't be null");
         }
 
