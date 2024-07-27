@@ -13,3 +13,6 @@ C:\Dev\DevLearning\DevLearning.Application\obj\Debug\net8.0\DevLearning.Applicat
 C:\Dev\DevLearning\DevLearning.Application\obj\Debug\net8.0\refint\DevLearning.Application.dll
 C:\Dev\DevLearning\DevLearning.Application\obj\Debug\net8.0\DevLearning.Application.pdb
 C:\Dev\DevLearning\DevLearning.Application\obj\Debug\net8.0\ref\DevLearning.Application.dll
+C:\Dev\DevLearning\DevLearning.Application\obj\Debug\net8.0\DevLearning.Application.sourcelink.json
+C:\Dev\DevLearning\DevLearning.Application\bin\Debug\net8.0\DevLearning.CrossCutting.Utils.dll
+C:\Dev\DevLearning\DevLearning.Application\bin\Debug\net8.0\DevLearning.CrossCutting.Utils.pdb

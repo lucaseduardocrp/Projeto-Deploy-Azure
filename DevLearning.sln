@@ -11,7 +11,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DevLearning.Application", "
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DevLearning.Infrastructure", "DevLearning.Infrastructure\DevLearning.Infrastructure.csproj", "{F5CE8D2E-0F9F-4CBB-88D0-93156E69208E}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DevLearning.CrossCutting", "DevLearning.CrossCutting\DevLearning.CrossCutting.csproj", "{3BA810BA-EAEF-4443-B5D1-7CFC7898BE2E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DevLearning.CrossCutting.IoC", "DevLearning.CrossCutting\DevLearning.CrossCutting.IoC.csproj", "{3BA810BA-EAEF-4443-B5D1-7CFC7898BE2E}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DevLearning.CrossCutting.Utils", "DevLearning.CrossCutting.Utils\DevLearning.CrossCutting.Utils.csproj", "{45BED424-ECB1-4675-A95F-32F4C36EC88F}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -39,6 +41,10 @@ Global
 		{3BA810BA-EAEF-4443-B5D1-7CFC7898BE2E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{3BA810BA-EAEF-4443-B5D1-7CFC7898BE2E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{3BA810BA-EAEF-4443-B5D1-7CFC7898BE2E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{45BED424-ECB1-4675-A95F-32F4C36EC88F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{45BED424-ECB1-4675-A95F-32F4C36EC88F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{45BED424-ECB1-4675-A95F-32F4C36EC88F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{45BED424-ECB1-4675-A95F-32F4C36EC88F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

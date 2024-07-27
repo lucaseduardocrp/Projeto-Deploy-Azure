@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Dev\\Dev%20Learning\\DevLearning.CrossCutting\\DevLearning.CrossCutting.csproj": {}
+    "C:\\Dev\\DevLearning\\DevLearning.CrossCutting\\DevLearning.CrossCutting.csproj": {}
   },
   "projects": {
-    "C:\\Dev\\Dev%20Learning\\DevLearning.Application\\DevLearning.Application.csproj": {
+    "C:\\Dev\\DevLearning\\DevLearning.Application\\DevLearning.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Dev\\Dev%20Learning\\DevLearning.Application\\DevLearning.Application.csproj",
+        "projectUniqueName": "C:\\Dev\\DevLearning\\DevLearning.Application\\DevLearning.Application.csproj",
         "projectName": "DevLearning.Application",
-        "projectPath": "C:\\Dev\\Dev%20Learning\\DevLearning.Application\\DevLearning.Application.csproj",
+        "projectPath": "C:\\Dev\\DevLearning\\DevLearning.Application\\DevLearning.Application.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "C:\\Dev\\Dev%20Learning\\DevLearning.Application\\obj\\",
+        "outputPath": "C:\\Dev\\DevLearning\\DevLearning.Application\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -33,8 +33,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Dev\\Dev%20Learning\\DevLearning.Domain\\DevLearning.Domain.csproj": {
-                "projectPath": "C:\\Dev\\Dev%20Learning\\DevLearning.Domain\\DevLearning.Domain.csproj"
+              "C:\\Dev\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj": {
+                "projectPath": "C:\\Dev\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj"
               }
             }
           }
@@ -79,14 +79,14 @@
         }
       }
     },
-    "C:\\Dev\\Dev%20Learning\\DevLearning.CrossCutting\\DevLearning.CrossCutting.csproj": {
+    "C:\\Dev\\DevLearning\\DevLearning.CrossCutting\\DevLearning.CrossCutting.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Dev\\Dev%20Learning\\DevLearning.CrossCutting\\DevLearning.CrossCutting.csproj",
+        "projectUniqueName": "C:\\Dev\\DevLearning\\DevLearning.CrossCutting\\DevLearning.CrossCutting.csproj",
         "projectName": "DevLearning.CrossCutting",
-        "projectPath": "C:\\Dev\\Dev%20Learning\\DevLearning.CrossCutting\\DevLearning.CrossCutting.csproj",
+        "projectPath": "C:\\Dev\\DevLearning\\DevLearning.CrossCutting\\DevLearning.CrossCutting.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "C:\\Dev\\Dev%20Learning\\DevLearning.CrossCutting\\obj\\",
+        "outputPath": "C:\\Dev\\DevLearning\\DevLearning.CrossCutting\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -108,14 +108,14 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Dev\\Dev%20Learning\\DevLearning.Application\\DevLearning.Application.csproj": {
-                "projectPath": "C:\\Dev\\Dev%20Learning\\DevLearning.Application\\DevLearning.Application.csproj"
+              "C:\\Dev\\DevLearning\\DevLearning.Application\\DevLearning.Application.csproj": {
+                "projectPath": "C:\\Dev\\DevLearning\\DevLearning.Application\\DevLearning.Application.csproj"
               },
-              "C:\\Dev\\Dev%20Learning\\DevLearning.Domain\\DevLearning.Domain.csproj": {
-                "projectPath": "C:\\Dev\\Dev%20Learning\\DevLearning.Domain\\DevLearning.Domain.csproj"
+              "C:\\Dev\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj": {
+                "projectPath": "C:\\Dev\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj"
               },
-              "C:\\Dev\\Dev%20Learning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj": {
-                "projectPath": "C:\\Dev\\Dev%20Learning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj"
+              "C:\\Dev\\DevLearning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj": {
+                "projectPath": "C:\\Dev\\DevLearning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj"
               }
             }
           }
@@ -134,6 +134,12 @@
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[8.0.7, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -154,14 +160,14 @@
         }
       }
     },
-    "C:\\Dev\\Dev%20Learning\\DevLearning.Domain\\DevLearning.Domain.csproj": {
+    "C:\\Dev\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Dev\\Dev%20Learning\\DevLearning.Domain\\DevLearning.Domain.csproj",
+        "projectUniqueName": "C:\\Dev\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj",
         "projectName": "DevLearning.Domain",
-        "projectPath": "C:\\Dev\\Dev%20Learning\\DevLearning.Domain\\DevLearning.Domain.csproj",
+        "projectPath": "C:\\Dev\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "C:\\Dev\\Dev%20Learning\\DevLearning.Domain\\obj\\",
+        "outputPath": "C:\\Dev\\DevLearning\\DevLearning.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -219,14 +225,14 @@
         }
       }
     },
-    "C:\\Dev\\Dev%20Learning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj": {
+    "C:\\Dev\\DevLearning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Dev\\Dev%20Learning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj",
+        "projectUniqueName": "C:\\Dev\\DevLearning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj",
         "projectName": "DevLearning.Infrastructure",
-        "projectPath": "C:\\Dev\\Dev%20Learning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj",
+        "projectPath": "C:\\Dev\\DevLearning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj",
         "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "C:\\Dev\\Dev%20Learning\\DevLearning.Infrastructure\\obj\\",
+        "outputPath": "C:\\Dev\\DevLearning\\DevLearning.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -248,8 +254,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Dev\\Dev%20Learning\\DevLearning.Domain\\DevLearning.Domain.csproj": {
-                "projectPath": "C:\\Dev\\Dev%20Learning\\DevLearning.Domain\\DevLearning.Domain.csproj"
+              "C:\\Dev\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj": {
+                "projectPath": "C:\\Dev\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj"
               }
             }
           }
@@ -269,6 +275,10 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "dependencies": {
+            "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[8.0.7, )"
+            },
             "Microsoft.EntityFrameworkCore.Design": {
               "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "suppressParent": "None",

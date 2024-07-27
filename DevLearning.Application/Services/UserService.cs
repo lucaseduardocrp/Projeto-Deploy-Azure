@@ -1,8 +1,11 @@
 ﻿using AutoMapper;
-using DevLearning.Application.DTOs;
+using DevLearning.API.Models;
+using DevLearning.Application.DTOs.User;
 using DevLearning.Application.Interfaces;
 using DevLearning.Domain.Entities;
 using DevLearning.Domain.Interfaces;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace DevLearning.Application.Services
 {
@@ -17,21 +20,38 @@ namespace DevLearning.Application.Services
             _mapper = mapper;
         }
 
-        public async Task Create(UserDto userDto)
+        public async Task<UserRegisterDto> Create(UserRegisterDto registerDto)
         {
-            var userEntity = _mapper.Map<UserEntity>(userDto);
-            await _userRepository.Create(userEntity);
+            var userEntity = _mapper.Map<UserEntity>(registerDto);
+
+            if (userEntity != null) 
+            {
+                var hmac = new HMACSHA256();
+                byte[] passwordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(registerDto.Password));
+                byte[] passwordSalt = hmac.Key;
+
+                userEntity.DecodePassword(passwordHash, passwordSalt);
+            }
+
+            var user = await _userRepository.Create(userEntity);
+            return _mapper.Map<UserRegisterDto>(user);
         }
 
-        public async Task Delete(Guid id)
+        public async Task Delete(int id)
         {
             var userEntity = await _userRepository.GetById(id);
             await _userRepository.Delete(userEntity);
         }
 
-        public async Task<UserDto> GetById(Guid id)
+        public async Task<UserDto> GetById(int id)
         {
             var userEntity = await _userRepository.GetById(id);
+            return _mapper.Map<UserDto>(userEntity);
+        }
+        
+        public async Task<UserDto> GetByEmail(string email)
+        {
+            var userEntity = await _userRepository.GetByEmail(email);
             return _mapper.Map<UserDto>(userEntity);
         }
 

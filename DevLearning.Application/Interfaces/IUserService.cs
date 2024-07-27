@@ -1,13 +1,15 @@
-﻿using DevLearning.Application.DTOs;
+﻿using DevLearning.API.Models;
+using DevLearning.Application.DTOs.User;
 
 namespace DevLearning.Application.Interfaces
 {
     public interface IUserService
     {
         Task<IEnumerable<UserDto>> GetUsers();
-        Task<UserDto> GetById(Guid id);
-        Task Create(UserDto userDto);
+        Task<UserDto> GetById(int id);
+        Task<UserDto> GetByEmail(string email);
+        Task<UserRegisterDto> Create(UserRegisterDto registerDto);
         Task Update(UserDto userDto);
-        Task Delete(Guid id);
+        Task Delete(int id);
     }
 }

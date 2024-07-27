@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
+using DevLearning.API.Models;
 using DevLearning.Application.DTOs;
 using DevLearning.Application.DTOs.Question;
+using DevLearning.Application.DTOs.User;
 using DevLearning.Domain.Entities;
 
 namespace DevLearning.Application.Mappings
@@ -16,6 +18,8 @@ namespace DevLearning.Application.Mappings
             CreateMap<QuestionEntity, QuestionResponseDto>().ReverseMap();
             CreateMap<RankingEntity, RankingDto>().ReverseMap();
             CreateMap<UserEntity, UserDto>().ReverseMap();
+            CreateMap<UserEntity, UserRegisterDto>().ReverseMap();
+            CreateMap<UserEntity, UserLoginDto>().ReverseMap();
         }
     }
 }

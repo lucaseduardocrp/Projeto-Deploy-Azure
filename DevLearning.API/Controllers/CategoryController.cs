@@ -1,6 +1,7 @@
 ﻿using DevLearning.Application.DTOs;
 using DevLearning.Application.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using static Microsoft.AspNetCore.Http.StatusCodes;
 
 namespace DevLearning.API.Controllers
 {
@@ -16,7 +17,8 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<CategoryDto>>> Get()
+        [ProducesResponseType<IEnumerable<CategoryDto>>(Status200OK)]
+        public async Task<IActionResult> Get()
         {
             var category = await _categoryService.GetCategories();
 
@@ -26,7 +28,8 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpGet("{id:int}", Name = "GetCategoryById")]
-        public async Task<ActionResult<CategoryDto>> Get(int id)
+        [ProducesResponseType<CategoryDto>(Status200OK)]
+        public async Task<IActionResult> Get(int id)
         {
             var category = await _categoryService.GetCategoryById(id);
 

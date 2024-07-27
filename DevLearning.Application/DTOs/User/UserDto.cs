@@ -1,13 +1,14 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
-namespace DevLearning.Application.DTOs
+namespace DevLearning.Application.DTOs.User
 {
     public class UserDto
     {
-        public Guid Id { get; set; }
+        public int Id { get; set; }
 
         [Required(ErrorMessage = "Username is required")]
-        [MinLength(5)]
+        [MinLength(3)]
         [MaxLength(30)]
         public string Username { get; set; }
 
@@ -17,7 +18,9 @@ namespace DevLearning.Application.DTOs
         public string Email { get; set; }
 
         [Required(ErrorMessage = "Password is required")]
-        [MinLength(8)]
+        [MaxLength(50, ErrorMessage = "Password must have a maximum of 8 characters")]
+        [MinLength(8, ErrorMessage = "Passwor must have at least 8 characteres")]
+        [NotMapped]
         public string Password { get; set; }
 
         [MaxLength(256)]
@@ -47,7 +50,5 @@ namespace DevLearning.Application.DTOs
         [Required(ErrorMessage = "Score is required")]
         [Range(0, 9999)]
         public int Score { get; set; }
-
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }
 }

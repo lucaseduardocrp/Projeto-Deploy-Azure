@@ -15,3 +15,4 @@ C:\Dev\DevLearning\DevLearning.Infrastructure\obj\Debug\net8.0\refint\DevLearnin
 C:\Dev\DevLearning\DevLearning.Infrastructure\obj\Debug\net8.0\DevLearning.Infrastructure.pdb
 C:\Dev\DevLearning\DevLearning.Infrastructure\obj\Debug\net8.0\DevLearning.Infrastructure.genruntimeconfig.cache
 C:\Dev\DevLearning\DevLearning.Infrastructure\obj\Debug\net8.0\ref\DevLearning.Infrastructure.dll
+C:\Dev\DevLearning\DevLearning.Infrastructure\obj\Debug\net8.0\DevLearning.Infrastructure.sourcelink.json

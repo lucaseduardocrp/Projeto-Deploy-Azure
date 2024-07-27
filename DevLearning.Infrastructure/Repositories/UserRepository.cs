@@ -2,6 +2,7 @@
 using DevLearning.Domain.Interfaces;
 using DevLearning.Infrastructure.Context;
 using Microsoft.EntityFrameworkCore;
+using System.Linq.Expressions;
 
 namespace DevLearning.Infrastructure.Repositories
 {
@@ -28,15 +29,26 @@ namespace DevLearning.Infrastructure.Repositories
             return userEntity;
         }
 
-        public async Task<UserEntity> GetById(Guid id)
+        public async Task<UserEntity> GetById(int id)
         {
             return await _context.Users.FindAsync(id)
                 ?? throw new ArgumentNullException(nameof(id), "Id can't be null");
+        }  
+        
+        public async Task<UserEntity> GetByEmail(string email)
+        {
+            return await _context.Users.FindAsync(email)
+                ?? throw new ArgumentNullException(nameof(email), "Email can't be null");
         }
 
         public async Task<IEnumerable<UserEntity>> GetUsers()
         {
             return await _context.Users.ToListAsync();
+        }
+
+        public async Task<IEnumerable<UserEntity>> GetUsers(Expression<Func<UserEntity, bool>> query)
+        {
+            return await _context.Users.Where(query).ToListAsync();
         }
 
         public async Task<UserEntity> Update(UserEntity userEntity)

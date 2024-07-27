@@ -1,4 +1,4 @@
-using DevLearning.CrossCutting;
+using DevLearning.CrossCutting.IoC;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +10,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddInfrastructureApi(builder.Configuration);
+builder.Services.AddInfrastructureJWT(builder.Configuration);
 
 var app = builder.Build();
 

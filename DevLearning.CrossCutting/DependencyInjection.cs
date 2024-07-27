@@ -1,14 +1,16 @@
 ﻿using DevLearning.Application.Interfaces;
 using DevLearning.Application.Mappings;
 using DevLearning.Application.Services;
+using DevLearning.Domain.Account;
 using DevLearning.Domain.Interfaces;
 using DevLearning.Infrastructure.Context;
+using DevLearning.Infrastructure.Identity;
 using DevLearning.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace DevLearning.CrossCutting
+namespace DevLearning.CrossCutting.IoC
 {
     public static class DependencyInjection
     {
@@ -20,19 +22,20 @@ namespace DevLearning.CrossCutting
                 builder => builder.MigrationsAssembly(typeof(ApplicationDbContext).Assembly.FullName)
             ));
 
-            services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<ICategoryRepository, CategoryRepository>();
             services.AddScoped<ICourseRepository, CourseRepository>();
             services.AddScoped<IQuestionRepository, QuestionRepository>();
             services.AddScoped<IAnswerRepository, AnswerRepository>();
             services.AddScoped<IRankingRepository, RankingRepository>();
+            services.AddScoped<IUserRepository, UserRepository>();
 
-            services.AddScoped<IUserService, UserService>();
             services.AddScoped<ICategoryService, CategoryService>();
             services.AddScoped<ICourseService, CourseService>();
             services.AddScoped<IQuestionService, QuestionService>();
             services.AddScoped<IAnswerService, AnswerService>();
             services.AddScoped<IRankingService, RankingService>();
+            services.AddScoped<IUserService, UserService>();
+            services.AddScoped<IAuthenticate, AuthenticateService>();
 
             services.AddAutoMapper(typeof(DomainToDtoMappingProfile));
 

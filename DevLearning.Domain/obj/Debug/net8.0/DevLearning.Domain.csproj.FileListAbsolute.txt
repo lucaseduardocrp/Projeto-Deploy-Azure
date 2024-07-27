@@ -9,3 +9,4 @@ C:\Dev\DevLearning\DevLearning.Domain\obj\Debug\net8.0\DevLearning.Domain.dll
 C:\Dev\DevLearning\DevLearning.Domain\obj\Debug\net8.0\refint\DevLearning.Domain.dll
 C:\Dev\DevLearning\DevLearning.Domain\obj\Debug\net8.0\DevLearning.Domain.pdb
 C:\Dev\DevLearning\DevLearning.Domain\obj\Debug\net8.0\ref\DevLearning.Domain.dll
+C:\Dev\DevLearning\DevLearning.Domain\obj\Debug\net8.0\DevLearning.Domain.sourcelink.json

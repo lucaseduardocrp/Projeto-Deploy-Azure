@@ -27,8 +27,8 @@ namespace DevLearning.Infrastructure.Migrations
                     b.Property<int>("CoursesId")
                         .HasColumnType("int");
 
-                    b.Property<Guid>("UsersId")
-                        .HasColumnType("uniqueidentifier");
+                    b.Property<int>("UsersId")
+                        .HasColumnType("int");
 
                     b.HasKey("CoursesId", "UsersId");
 
@@ -164,6 +164,9 @@ namespace DevLearning.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.ToTable("Rankings");
@@ -171,15 +174,14 @@ namespace DevLearning.Infrastructure.Migrations
 
             modelBuilder.Entity("DevLearning.Domain.Entities.UserEntity", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uniqueidentifier");
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("CoffeeStack")
                         .HasColumnType("int");
-
-                    b.Property<DateTime>("CreatedAt")
-                        .HasColumnType("datetime2");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -198,15 +200,16 @@ namespace DevLearning.Infrastructure.Migrations
                     b.Property<int>("Medals")
                         .HasColumnType("int");
 
-                    b.Property<string>("Password")
-                        .IsRequired()
-                        .HasMaxLength(256)
-                        .HasColumnType("nvarchar(256)");
+                    b.Property<byte[]>("PasswordHash")
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<byte[]>("PasswordSalt")
+                        .HasColumnType("varbinary(max)");
 
                     b.Property<int>("PlayChances")
                         .HasColumnType("int");
 
-                    b.Property<int>("RankingId")
+                    b.Property<int?>("RankingId")
                         .HasColumnType("int");
 
                     b.Property<int>("Score")
@@ -276,9 +279,7 @@ namespace DevLearning.Infrastructure.Migrations
                 {
                     b.HasOne("DevLearning.Domain.Entities.RankingEntity", "Ranking")
                         .WithMany("Users")
-                        .HasForeignKey("RankingId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("RankingId");
 
                     b.Navigation("Ranking");
                 });

@@ -1,5 +1,6 @@
 ﻿using DevLearning.Application.DTOs;
 using DevLearning.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DevLearning.API.Controllers
@@ -16,7 +17,8 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<AnswerDto>>> Get()
+        [ProducesResponseType<IEnumerable<AnswerDto>>(StatusCodes.Status200OK)]
+        public async Task<IActionResult> Get()
         {
             var answers = await _answerService.GetAnswers();
 
@@ -26,7 +28,8 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpGet("{id:int}", Name = "GetAnswerById")]
-        public async Task<ActionResult<AnswerDto>> Get(int id)
+        [ProducesResponseType<AnswerDto>(StatusCodes.Status200OK)]
+        public async Task<IActionResult> Get(int id)
         {
             var answer = await _answerService.GetAnswerById(id);
 
@@ -36,18 +39,22 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> Post([FromBody] AnswerDto answerDto)
+        [Authorize]
+        [ProducesResponseType<AnswerDto>(StatusCodes.Status201Created)]
+        public async Task<IActionResult> Post([FromBody] AnswerDto answerDto)
         {
             if (answerDto == null) return BadRequest("Invalid Data");
 
             await _answerService.Create(answerDto);
 
-            return new CreatedAtRouteResult("GetAnswerById", new { id = answerDto.Id }, answerDto);
+            return Ok(answerDto);
         }
 
 
         [HttpPost("{id:int}", Name = "AnswerUpdate")]
-        public async Task<ActionResult> Post(int id, [FromBody] AnswerDto answerDto)
+        [Authorize]
+        [ProducesResponseType<AnswerDto>(StatusCodes.Status200OK)]
+        public async Task<IActionResult> Post(int id, [FromBody] AnswerDto answerDto)
         {
             if (id != answerDto.Id) return BadRequest("Invalid Id");
 
@@ -59,7 +66,9 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpDelete("{id:int}")]
-        public async Task<ActionResult> Delete(int id)
+        [Authorize]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        public async Task<IActionResult> Delete(int id)
         {
             var answer = await _answerService.GetAnswerById(id);
 

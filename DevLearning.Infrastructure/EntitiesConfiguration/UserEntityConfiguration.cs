@@ -12,12 +12,6 @@ namespace DevLearning.Infrastructure.EntitiesConfiguration
 
             builder.Property(p => p.Username).HasMaxLength(30).IsRequired();
             builder.Property(p => p.Email).HasMaxLength(256).IsRequired();
-            builder.Property(p => p.Password).HasMaxLength(256).IsRequired();
-            builder.Property(p => p.Level).IsRequired();
-            builder.Property(p => p.Experience).IsRequired();
-            builder.Property(p => p.Medals).IsRequired();
-            builder.Property(p => p.CoffeeStack).IsRequired();
-            builder.Property(p => p.Score).IsRequired();
         }
     }
 }

@@ -19,3 +19,4 @@ C:\Dev\DevLearning\DevLearning.CrossCutting\obj\Debug\net8.0\DevLearning.CrossCu
 C:\Dev\DevLearning\DevLearning.CrossCutting\obj\Debug\net8.0\ref\DevLearning.CrossCutting.dll
 C:\Dev\DevLearning\DevLearning.CrossCutting\bin\Debug\net8.0\DevLearning.CrossCutting.runtimeconfig.json
 C:\Dev\DevLearning\DevLearning.CrossCutting\obj\Debug\net8.0\DevLearning.CrossCutting.genruntimeconfig.cache
+C:\Dev\DevLearning\DevLearning.CrossCutting\obj\Debug\net8.0\DevLearning.CrossCutting.sourcelink.json
