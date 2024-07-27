@@ -1,6 +1,8 @@
 ﻿using DevLearning.Application.DTOs;
 using DevLearning.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using static Microsoft.AspNetCore.Http.StatusCodes;
 
 namespace DevLearning.API.Controllers
 {
@@ -16,7 +18,9 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<CourseDto>>> Get()
+        [Authorize]
+        [ProducesResponseType<IEnumerable<CourseDto>>(Status200OK)]
+        public async Task<IActionResult> Get()
         {
             var courses = await _courseService.GetCourses();
 

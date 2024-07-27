@@ -2,6 +2,7 @@
 using DevLearning.Application.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using static Microsoft.AspNetCore.Http.StatusCodes;
 
 namespace DevLearning.API.Controllers
 {
@@ -17,7 +18,8 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpGet]
-        [ProducesResponseType<IEnumerable<AnswerDto>>(StatusCodes.Status200OK)]
+        [Authorize]
+        [ProducesResponseType<IEnumerable<AnswerDto>>(Status200OK)]
         public async Task<IActionResult> Get()
         {
             var answers = await _answerService.GetAnswers();
@@ -28,7 +30,8 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpGet("{id:int}", Name = "GetAnswerById")]
-        [ProducesResponseType<AnswerDto>(StatusCodes.Status200OK)]
+        [Authorize]
+        [ProducesResponseType<AnswerDto>(Status200OK)]
         public async Task<IActionResult> Get(int id)
         {
             var answer = await _answerService.GetAnswerById(id);
@@ -40,7 +43,7 @@ namespace DevLearning.API.Controllers
 
         [HttpPost]
         [Authorize]
-        [ProducesResponseType<AnswerDto>(StatusCodes.Status201Created)]
+        [ProducesResponseType<AnswerDto>(Status201Created)]
         public async Task<IActionResult> Post([FromBody] AnswerDto answerDto)
         {
             if (answerDto == null) return BadRequest("Invalid Data");
@@ -53,7 +56,7 @@ namespace DevLearning.API.Controllers
 
         [HttpPost("{id:int}", Name = "AnswerUpdate")]
         [Authorize]
-        [ProducesResponseType<AnswerDto>(StatusCodes.Status200OK)]
+        [ProducesResponseType<AnswerDto>(Status200OK)]
         public async Task<IActionResult> Post(int id, [FromBody] AnswerDto answerDto)
         {
             if (id != answerDto.Id) return BadRequest("Invalid Id");
@@ -67,7 +70,7 @@ namespace DevLearning.API.Controllers
 
         [HttpDelete("{id:int}")]
         [Authorize]
-        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(Status204NoContent)]
         public async Task<IActionResult> Delete(int id)
         {
             var answer = await _answerService.GetAnswerById(id);

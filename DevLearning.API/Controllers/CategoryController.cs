@@ -1,5 +1,6 @@
 ﻿using DevLearning.Application.DTOs;
 using DevLearning.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using static Microsoft.AspNetCore.Http.StatusCodes;
 
@@ -17,6 +18,7 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpGet]
+        [Authorize]
         [ProducesResponseType<IEnumerable<CategoryDto>>(Status200OK)]
         public async Task<IActionResult> Get()
         {
@@ -28,6 +30,7 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpGet("{id:int}", Name = "GetCategoryById")]
+        [Authorize]
         [ProducesResponseType<CategoryDto>(Status200OK)]
         public async Task<IActionResult> Get(int id)
         {
@@ -39,18 +42,22 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> Post([FromBody] CategoryDto categoryDto)
+        [Authorize]
+        [ProducesResponseType<CategoryDto>(Status200OK)]
+        public async Task<IActionResult> Post([FromBody] CategoryDto categoryDto)
         {
             if (categoryDto == null) return BadRequest("Invalid Data");
 
             await _categoryService.Create(categoryDto);
 
-            return new CreatedAtRouteResult("GetCategoryById", new { id = categoryDto.Id }, categoryDto);
+            return Ok(categoryDto);
         }
 
 
         [HttpPost("{id:int}")]
-        public async Task<ActionResult> Post(int id, [FromBody] CategoryDto categoryDto)
+        [Authorize]
+        [ProducesResponseType<CategoryDto>(Status200OK)]
+        public async Task<IActionResult> Post(int id, [FromBody] CategoryDto categoryDto)
         {
             if (id != categoryDto.Id) return BadRequest("Invalid Id");
 
@@ -62,7 +69,9 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpDelete("{id:int}")]
-        public async Task<ActionResult> Delete(int id)
+        [Authorize]
+        [ProducesResponseType<CategoryDto>(Status200OK)]
+        public async Task<IActionResult> Delete(int id)
         {
             var category = await _categoryService.GetCategoryById(id);
 
