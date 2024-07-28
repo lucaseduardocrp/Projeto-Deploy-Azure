@@ -2,6 +2,7 @@
 using DevLearning.Application.Interfaces;
 using DevLearning.Domain.Account;
 using Microsoft.AspNetCore.Mvc;
+using static Microsoft.AspNetCore.Http.StatusCodes;
 
 namespace DevLearning.API.Controllers
 {
@@ -19,7 +20,7 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpPost("CreateUser")]
-        [ProducesResponseType<UserTokenDto>(StatusCodes.Status200OK)]
+        [ProducesResponseType<UserTokenDto>(Status200OK)]
         public async Task<IActionResult> CreateUser([FromBody] UserRegisterDto userRegisterDto)
         {
             if (userRegisterDto == null) return BadRequest("Invalid data");
@@ -40,7 +41,7 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpPost("LoginUser")]
-        [ProducesResponseType<UserTokenDto>(StatusCodes.Status200OK)]
+        [ProducesResponseType<UserTokenDto>(Status200OK)]
         public async Task<IActionResult> Login([FromBody] UserLoginDto userLoginDto)
         {
             var emailExists = await _authentication.UserExists(userLoginDto.Email);

@@ -1,6 +1,8 @@
 ﻿using DevLearning.Application.DTOs.Question;
 using DevLearning.Application.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using static Microsoft.AspNetCore.Http.StatusCodes;
 
 namespace DevLearning.API.Controllers
 {
@@ -16,7 +18,9 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<QuestionDto>>> Get()
+        [Authorize]
+        [ProducesResponseType<IEnumerable<QuestionDto>>(Status200OK)]
+        public async Task<IActionResult> Get()
         {
             var questions = await _questionService.GetQuestions();
 
@@ -26,7 +30,9 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpGet("{id:int}")]
-        public async Task<ActionResult> Get(int id)
+        [Authorize]
+        [ProducesResponseType<QuestionDto>(Status200OK)]
+        public async Task<IActionResult> Get(int id)
         {
             var question = await _questionService.GetQuestionById(id);
 
@@ -36,7 +42,9 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> Post([FromBody] QuestionDto questionDto)
+        [Authorize]
+        [ProducesResponseType<QuestionDto>(Status200OK)]
+        public async Task<IActionResult> Post([FromBody] QuestionDto questionDto)
         {
             if (questionDto == null) return BadRequest("Invalid question data");
 
@@ -46,7 +54,9 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpPost("{id:int}")]
-        public async Task<ActionResult> Post(int id, [FromBody] QuestionDto questionDto)
+        [Authorize]
+        [ProducesResponseType<QuestionDto>(Status200OK)]
+        public async Task<IActionResult> Post(int id, [FromBody] QuestionDto questionDto)
         {
             var question = await _questionService.GetQuestionById(id);
 
@@ -60,7 +70,9 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpDelete("{id:int}")]
-        public async Task<ActionResult> Delete(int id)
+        [Authorize]
+        [ProducesResponseType<QuestionDto>(Status204NoContent)]
+        public async Task<IActionResult> Delete(int id)
         {
             var question = await _questionService.Delete(id);
 

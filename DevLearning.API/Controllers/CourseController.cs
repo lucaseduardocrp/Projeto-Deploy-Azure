@@ -30,7 +30,9 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpGet("{id:int}", Name = "GetCourseById")]
-        public async Task<ActionResult<CourseDto>> Get(int id)
+        [Authorize]
+        [ProducesResponseType<CourseDto>(Status200OK)]
+        public async Task<IActionResult> Get(int id)
         {
             var course = await _courseService.GetCourseById(id);
 
@@ -40,7 +42,9 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> Post([FromBody] CourseDto courseDto)
+        [Authorize]
+        [ProducesResponseType<CourseDto>(Status200OK)]
+        public async Task<IActionResult> Post([FromBody] CourseDto courseDto)
         {
             if (courseDto == null) return BadRequest("Invalid Data");
 
@@ -50,7 +54,9 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpPost("{id:int}")]
-        public async Task<ActionResult> Post(int id, [FromBody] CourseDto courseDto)
+        [Authorize]
+        [ProducesResponseType<CourseDto>(Status200OK)]
+        public async Task<IActionResult> Post(int id, [FromBody] CourseDto courseDto)
         {
             if (courseDto == null) return BadRequest("Invalid Data");
 
@@ -60,15 +66,17 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpDelete("{id:int}")]
-        public async Task<ActionResult> Delete(int id)
+        [Authorize]
+        [ProducesResponseType<CourseDto>(Status204NoContent)]
+        public async Task<IActionResult> Delete(int id)
         {
-            var course = await _courseService.GetCourseById(id);
+            var courseDto = await _courseService.GetCourseById(id);
 
-            if (course == null) return NotFound("Not found course");
+            if (courseDto == null) return NotFound("Not found course");
 
             await _courseService.Delete(id);
 
-            return Ok(course);
+            return Ok(courseDto);
         }
     }
 }
