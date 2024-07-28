@@ -17,6 +17,8 @@ namespace DevLearning.API.Controllers
             _questionService = questionService;
         }
 
+
+
         [HttpGet]
         [Authorize]
         [ProducesResponseType<IEnumerable<QuestionDto>>(Status200OK)]
@@ -67,6 +69,19 @@ namespace DevLearning.API.Controllers
             await _questionService.Update(questionDto);
 
             return Ok(questionDto);
+        }
+
+        [HttpPost]
+        [Authorize]
+        [ProducesResponseType<AnswerQuestionRequestDto>(Status200OK)]
+        public async Task<IActionResult> Post(int id, [FromBody] AnswerQuestionRequestDto answerQuestionRequestDto)
+        {
+            var result = await _questionService.AnswerQuestion(answerQuestionRequestDto.UserId, id,
+                answerQuestionRequestDto.Answer);
+
+            if (result) return Ok(new { Message = "Correct answer!" });
+
+            else return Ok(new { message = "Incorrect answer." });
         }
 
         [HttpDelete("{id:int}")]

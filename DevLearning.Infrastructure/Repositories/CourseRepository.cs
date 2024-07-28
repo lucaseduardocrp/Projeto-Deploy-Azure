@@ -14,6 +14,16 @@ namespace DevLearning.Infrastructure.Repositories
             _context = context;
         }
 
+        public async Task<bool> CheckCoursePerformance(int id)
+        {
+            var course = await GetCourseById(id);
+
+            var coursePerformance = course.CurrentPerformance;
+            if (coursePerformance < 100) return false;
+
+            return true;
+        }
+
         public async Task<CourseEntity> Create(CourseEntity courseEntity)
         {
             _context.Courses.Add(courseEntity);

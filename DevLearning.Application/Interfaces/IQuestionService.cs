@@ -9,5 +9,6 @@ namespace DevLearning.Application.Interfaces
         Task Create(QuestionDto questionDto);
         Task Update(QuestionDto questionDto);
         Task<QuestionResponseDto> Delete(int id);
+        Task<bool> AnswerQuestion(int userId, int questionId, string answer);
     }
 }

@@ -9,18 +9,27 @@ namespace DevLearning.Application.Services
     public class AnswerService : IAnswerService
     {
         private readonly IAnswerRepository _answerRepository;
+        private readonly IQuestionRepository _questionRepository;
         private readonly IMapper _mapper;
 
-        public AnswerService(IAnswerRepository repository, IMapper mapper)
+        public AnswerService(IAnswerRepository repository, IMapper mapper, IQuestionRepository questionRepository)
         {
             _answerRepository = repository;
             _mapper = mapper;
+            _questionRepository = questionRepository;
         }
 
         public async Task Create(AnswerDto answerDto)
         {
-            var answerEntity = _mapper.Map<AnswerEntity>(answerDto);
-            await _answerRepository.Create(answerEntity);
+            var question = await _questionRepository.GetQuestionById(answerDto.QuestionId);
+
+            if (question == null) throw new KeyNotFoundException($"Question with ID {answerDto.QuestionId} not found");
+
+            if (question.Answers.Count < 5)
+            {
+                var answerEntity = _mapper.Map<AnswerEntity>(answerDto);
+                await _answerRepository.Create(answerEntity);
+            }
         }
 
         public async Task Delete(int id)
