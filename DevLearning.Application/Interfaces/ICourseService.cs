@@ -9,5 +9,6 @@ namespace DevLearning.Application.Interfaces
         Task Create(CourseDto courseDto);
         Task Update(CourseDto courseDto);
         Task Delete(int id);
+        Task<bool> WinMedal(int courseId, int userId);
     }
 }

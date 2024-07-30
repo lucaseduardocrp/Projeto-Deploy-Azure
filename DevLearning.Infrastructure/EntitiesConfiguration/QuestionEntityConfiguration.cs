@@ -13,8 +13,10 @@ namespace DevLearning.Infrastructure.EntitiesConfiguration
             builder.Property(p => p.Title).HasMaxLength(256).IsRequired();
             builder.Property(p => p.Subtitle).HasMaxLength(256);
 
-            builder.HasMany(e => e.Answers).WithOne(e => e.Question).HasForeignKey(e => e.QuestionId);
-            builder.HasOne(e => e.Course).WithMany(e => e.Questions).HasForeignKey(e => e.CourseId);
+            builder.HasMany(e => e.Answers).WithOne(e => e.Question).HasForeignKey(e => e.QuestionId)
+                .OnDelete(DeleteBehavior.Cascade);
+            builder.HasOne(e => e.Course).WithMany(e => e.Questions).HasForeignKey(e => e.CourseId)
+                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

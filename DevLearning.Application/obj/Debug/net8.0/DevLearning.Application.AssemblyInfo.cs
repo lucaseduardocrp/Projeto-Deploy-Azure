@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DevLearning.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+866ff38f2a1acd0906aa53511c7152cfbaebdc65")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f767d7c0288388245b6ec79478ab1933895cc453")]
 [assembly: System.Reflection.AssemblyProductAttribute("DevLearning.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DevLearning.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

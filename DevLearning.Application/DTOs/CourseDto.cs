@@ -1,4 +1,5 @@
-﻿using DevLearning.Domain.Entities;
+﻿using DevLearning.Application.DTOs.Question;
+using DevLearning.Domain.Entities;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
@@ -12,8 +13,6 @@ namespace DevLearning.Application.DTOs
         [MinLength(3)]
         [MaxLength(256)]
         public string Name { get; set; }
-
-        public ICollection<string> Tags { get; set; }
 
         [Required(ErrorMessage = "Dificulty is required")]
         public Dificulty Dificulty { get; set; }

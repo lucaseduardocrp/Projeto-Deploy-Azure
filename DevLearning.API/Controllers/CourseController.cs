@@ -18,7 +18,7 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpGet]
-        [Authorize]
+        //[Authorize]
         [ProducesResponseType<IEnumerable<CourseDto>>(Status200OK)]
         public async Task<IActionResult> Get()
         {
@@ -30,7 +30,7 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpGet("{id:int}", Name = "GetCourseById")]
-        [Authorize]
+        //[Authorize]
         [ProducesResponseType<CourseDto>(Status200OK)]
         public async Task<IActionResult> Get(int id)
         {

@@ -18,7 +18,7 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpGet]
-        [Authorize]
+        //[Authorize]
         [ProducesResponseType<IEnumerable<AnswerDto>>(Status200OK)]
         public async Task<IActionResult> Get()
         {
@@ -42,7 +42,7 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpPost]
-        [Authorize]
+        //[Authorize]
         [ProducesResponseType<AnswerDto>(Status201Created)]
         public async Task<IActionResult> Post([FromBody] AnswerDto answerDto)
         {

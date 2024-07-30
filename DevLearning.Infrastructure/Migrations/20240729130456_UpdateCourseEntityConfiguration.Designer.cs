@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DevLearning.Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20240727015507_Initial")]
-    partial class Initial
+    [Migration("20240729130456_UpdateCourseEntityConfiguration")]
+    partial class UpdateCourseEntityConfiguration
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,21 +24,6 @@ namespace DevLearning.Infrastructure.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
-
-            modelBuilder.Entity("CourseEntityUserEntity", b =>
-                {
-                    b.Property<int>("CoursesId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("UsersId")
-                        .HasColumnType("int");
-
-                    b.HasKey("CoursesId", "UsersId");
-
-                    b.HasIndex("UsersId");
-
-                    b.ToTable("CourseEntityUserEntity");
-                });
 
             modelBuilder.Entity("DevLearning.Domain.Entities.AnswerEntity", b =>
                 {
@@ -119,8 +104,8 @@ namespace DevLearning.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uniqueidentifier");
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
 
                     b.HasKey("Id");
 
@@ -230,19 +215,19 @@ namespace DevLearning.Infrastructure.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("CourseEntityUserEntity", b =>
+            modelBuilder.Entity("UserCourse", b =>
                 {
-                    b.HasOne("DevLearning.Domain.Entities.CourseEntity", null)
-                        .WithMany()
-                        .HasForeignKey("CoursesId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Property<int>("CourseId")
+                        .HasColumnType("int");
 
-                    b.HasOne("DevLearning.Domain.Entities.UserEntity", null)
-                        .WithMany()
-                        .HasForeignKey("UsersId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("CourseId", "UserId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("UserCourse");
                 });
 
             modelBuilder.Entity("DevLearning.Domain.Entities.AnswerEntity", b =>
@@ -285,6 +270,21 @@ namespace DevLearning.Infrastructure.Migrations
                         .HasForeignKey("RankingId");
 
                     b.Navigation("Ranking");
+                });
+
+            modelBuilder.Entity("UserCourse", b =>
+                {
+                    b.HasOne("DevLearning.Domain.Entities.CourseEntity", null)
+                        .WithMany()
+                        .HasForeignKey("CourseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DevLearning.Domain.Entities.UserEntity", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("DevLearning.Domain.Entities.CategoryEntity", b =>

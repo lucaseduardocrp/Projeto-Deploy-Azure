@@ -25,11 +25,13 @@ namespace DevLearning.Application.Services
 
             if (question == null) throw new KeyNotFoundException($"Question with ID {answerDto.QuestionId} not found");
 
-            if (question.Answers.Count < 5)
-            {
-                var answerEntity = _mapper.Map<AnswerEntity>(answerDto);
-                await _answerRepository.Create(answerEntity);
-            }
+            if (question.Answers.Count >= 5) throw new Exception("The answer limit is 5");
+           
+            if (answerDto.Correct && question.Answers.Any(x => x.Correct)) 
+                throw new Exception("Only one answer can be correct");
+
+            var answerEntity = _mapper.Map<AnswerEntity>(answerDto);
+            await _answerRepository.Create(answerEntity);
         }
 
         public async Task Delete(int id)

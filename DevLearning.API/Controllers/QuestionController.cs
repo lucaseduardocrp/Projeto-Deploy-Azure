@@ -20,7 +20,7 @@ namespace DevLearning.API.Controllers
 
 
         [HttpGet]
-        [Authorize]
+        //[Authorize]
         [ProducesResponseType<IEnumerable<QuestionDto>>(Status200OK)]
         public async Task<IActionResult> Get()
         {
@@ -44,7 +44,7 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpPost]
-        [Authorize]
+        //[Authorize]
         [ProducesResponseType<QuestionDto>(Status200OK)]
         public async Task<IActionResult> Post([FromBody] QuestionDto questionDto)
         {
@@ -71,18 +71,22 @@ namespace DevLearning.API.Controllers
             return Ok(questionDto);
         }
 
-        [HttpPost]
-        [Authorize]
-        [ProducesResponseType<AnswerQuestionRequestDto>(Status200OK)]
-        public async Task<IActionResult> Post(int id, [FromBody] AnswerQuestionRequestDto answerQuestionRequestDto)
-        {
-            var result = await _questionService.AnswerQuestion(answerQuestionRequestDto.UserId, id,
-                answerQuestionRequestDto.Answer);
+        //[HttpPost("{id:int}", Name = "AnswerQuestion")]
+        ////[Authorize]
+        //[ProducesResponseType<AnswerQuestionRequestDto>(Status200OK)]
+        //public async Task<IActionResult> Post(int id, [FromBody] AnswerQuestionRequestDto answerQuestionRequestDto)
+        //{
+        //    var result = await _questionService.AnswerQuestion(answerQuestionRequestDto.UserId, id,
+        //        answerQuestionRequestDto.Answer);
 
-            if (result) return Ok(new { Message = "Correct answer!" });
+        //    var response = new AnswerQuestionResponseDto
+        //    {
+        //        IsCorrect = result,
+        //        Message = result ? "Correct answer!" : "Incorrect answer :("
+        //    };
 
-            else return Ok(new { message = "Incorrect answer." });
-        }
+        //    return Ok(response);
+        //}
 
         [HttpDelete("{id:int}")]
         [Authorize]

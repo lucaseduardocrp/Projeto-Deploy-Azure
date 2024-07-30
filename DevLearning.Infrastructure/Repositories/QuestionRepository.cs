@@ -14,16 +14,6 @@ namespace DevLearning.Infrastructure.Repositories
             _context = context;
         }
 
-        public async Task<bool> CheckAnswer(int questionId, string answer)
-        {
-            var question = await GetQuestionById(questionId);
-            if (question == null) return false;
-
-            var correctAnswer = question.Answers.FirstOrDefault(a => a.Correct);
-            return correctAnswer != null 
-                && correctAnswer.Answer.Equals(answer, StringComparison.OrdinalIgnoreCase);
-        }
-
         public async Task<QuestionEntity> Create(QuestionEntity questionEntity)
         {
             _context.Questions.Add(questionEntity);

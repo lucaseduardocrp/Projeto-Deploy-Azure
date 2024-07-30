@@ -13,7 +13,9 @@ namespace DevLearning.Infrastructure.EntitiesConfiguration
             builder.Property(p => p.Name).HasMaxLength(256).IsRequired();
             builder.Property(p => p.Dificulty).IsRequired();
 
-            builder.HasOne(e => e.Category).WithMany(e => e.Courses).HasForeignKey(e => e.CategoryId);
+            builder.HasOne(e => e.Category).WithMany(e => e.Courses).HasForeignKey(e => e.CategoryId)
+                .OnDelete(DeleteBehavior.Cascade);
+
             builder.HasMany(e => e.Users).WithMany(e => e.Courses);
         }
     }

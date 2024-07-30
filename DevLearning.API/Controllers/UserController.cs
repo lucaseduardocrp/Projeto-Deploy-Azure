@@ -60,5 +60,16 @@ namespace DevLearning.API.Controllers
 
             return Ok(userToken);
         }
+
+        [HttpDelete("{id:int}")]
+        [ProducesResponseType(Status204NoContent)]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var user = await _userService.GetById(id);
+            if (user is null) return BadRequest("User not found");
+
+            await _userService.Delete(id);
+            return Ok();
+        }
     }
 }

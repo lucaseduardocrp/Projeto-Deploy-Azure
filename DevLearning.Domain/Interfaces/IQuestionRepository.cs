@@ -9,6 +9,5 @@ namespace DevLearning.Domain.Interfaces
         Task<QuestionEntity> Create(QuestionEntity questionEntity);
         Task<QuestionEntity> Update(QuestionEntity questionEntity);
         Task<QuestionEntity> Delete(QuestionEntity questionEntity);
-        Task<bool> CheckAnswer(int questionId, string answer);
     }
 }

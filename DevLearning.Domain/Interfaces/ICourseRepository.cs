@@ -9,6 +9,5 @@ namespace DevLearning.Domain.Interfaces
         Task<CourseEntity> Create(CourseEntity courseEntity);
         Task<CourseEntity> Update(CourseEntity courseEntity);
         Task<CourseEntity> Delete(CourseEntity courseEntity);
-        Task<bool> CheckCoursePerformance(int id);
     }
 }
