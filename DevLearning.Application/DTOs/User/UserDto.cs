@@ -36,7 +36,7 @@ namespace DevLearning.Application.DTOs.User
         public int Experience { get; set; }
 
         [Required(ErrorMessage = "Level is required")]
-        [Range(1, 100)]
+        [Range(1, 50)]
         public int Level { get; set; }
 
         [Required(ErrorMessage = "Coffee stack is required")]

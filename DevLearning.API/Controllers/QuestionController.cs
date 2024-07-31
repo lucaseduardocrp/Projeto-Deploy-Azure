@@ -11,16 +11,16 @@ namespace DevLearning.API.Controllers
     public class QuestionController : ControllerBase
     {
         private readonly IQuestionService _questionService;
+        private readonly IUserService _userService;
 
-        public QuestionController(IQuestionService questionService)
+        public QuestionController(IQuestionService questionService, IUserService userService)
         {
             _questionService = questionService;
+            _userService = userService;
         }
 
-
-
         [HttpGet]
-        //[Authorize]
+        [Authorize]
         [ProducesResponseType<IEnumerable<QuestionDto>>(Status200OK)]
         public async Task<IActionResult> Get()
         {
@@ -44,7 +44,7 @@ namespace DevLearning.API.Controllers
         }
 
         [HttpPost]
-        //[Authorize]
+        [Authorize]
         [ProducesResponseType<QuestionDto>(Status200OK)]
         public async Task<IActionResult> Post([FromBody] QuestionDto questionDto)
         {
@@ -71,22 +71,18 @@ namespace DevLearning.API.Controllers
             return Ok(questionDto);
         }
 
-        //[HttpPost("{id:int}", Name = "AnswerQuestion")]
-        ////[Authorize]
-        //[ProducesResponseType<AnswerQuestionRequestDto>(Status200OK)]
-        //public async Task<IActionResult> Post(int id, [FromBody] AnswerQuestionRequestDto answerQuestionRequestDto)
-        //{
-        //    var result = await _questionService.AnswerQuestion(answerQuestionRequestDto.UserId, id,
-        //        answerQuestionRequestDto.Answer);
+        [HttpPost("{id:int}/answer-question", Name = "AnswerQuestion")]
+        [Authorize]
+        [ProducesResponseType<AnswerQuestionResponseDto>(Status200OK)]
+        public async Task<IActionResult> Post(int id, [FromBody] AnswerQuestionRequestDto answerQuestionRequestDto)
+        {
+            var result = await _questionService.AnswerQuestion(id, answerQuestionRequestDto.UserId,
+                answerQuestionRequestDto.AnswerId);
 
-        //    var response = new AnswerQuestionResponseDto
-        //    {
-        //        IsCorrect = result,
-        //        Message = result ? "Correct answer!" : "Incorrect answer :("
-        //    };
+            await _userService.UserLevel(answerQuestionRequestDto.UserId);
 
-        //    return Ok(response);
-        //}
+            return Ok(result);
+        }
 
         [HttpDelete("{id:int}")]
         [Authorize]

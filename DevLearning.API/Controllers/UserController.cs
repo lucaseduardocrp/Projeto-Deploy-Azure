@@ -1,4 +1,5 @@
 ﻿using DevLearning.API.Models;
+using DevLearning.Application.DTOs.User;
 using DevLearning.Application.Interfaces;
 using DevLearning.Domain.Account;
 using Microsoft.AspNetCore.Mvc;
@@ -17,6 +18,16 @@ namespace DevLearning.API.Controllers
         {
             _authentication = authentication;
             _userService = userService;
+        }
+
+        [HttpGet("{id:int}")]
+        [ProducesResponseType<UserDto>(Status200OK)]
+        public async Task<IActionResult> Get(int id)
+        {
+            var user = await _userService.GetById(id);
+            if (user is null) return NotFound("User not found");
+
+            return Ok(user);
         }
 
         [HttpPost("CreateUser")]

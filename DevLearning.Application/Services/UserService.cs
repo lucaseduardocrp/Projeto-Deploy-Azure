@@ -24,7 +24,7 @@ namespace DevLearning.Application.Services
         {
             var userEntity = _mapper.Map<UserEntity>(registerDto);
 
-            if (registerDto.Password != null) 
+            if (registerDto.Password != null)
             {
                 var hmac = new HMACSHA256();
                 byte[] passwordHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(registerDto.Password));
@@ -48,7 +48,7 @@ namespace DevLearning.Application.Services
             var userEntity = await _userRepository.GetById(id);
             return _mapper.Map<UserDto>(userEntity);
         }
-        
+
         public async Task<UserDto> GetByEmail(string email)
         {
             var userEntity = await _userRepository.GetByEmail(email);
@@ -65,6 +65,50 @@ namespace DevLearning.Application.Services
         {
             var userEntity = _mapper.Map<UserEntity>(userDto);
             await _userRepository.Update(userEntity);
+        }
+
+        public async Task<UserDto> UserLevel(int userId)
+        {
+            var userEntity = await _userRepository.GetById(userId) ?? throw new Exception("User not found");
+
+            userEntity.Level = CalculateLevel(userEntity.Experience);
+
+            await _userRepository.Update(userEntity);
+
+            return _mapper.Map<UserDto>(userEntity);
+        }
+
+        public static List<UserLevelRequirementDto> GenerateLevelRequirements(int maxLevel, int baseExperience)
+        {
+            var levelRequirements = new List<UserLevelRequirementDto>();
+
+            for (int level = 1; level <= maxLevel; level++)
+            {
+                var experienceRequired = baseExperience * (int)Math.Pow(2, level - 1);
+
+                levelRequirements.Add(new UserLevelRequirementDto
+                {
+                    Level = level,
+                    ExperienceRequired = experienceRequired
+                });
+            }
+
+            return levelRequirements;
+        }
+
+        public int CalculateLevel(int experience)
+        {
+            var levelRequirements = GenerateLevelRequirements(50, 300);
+
+            for (int i = 0; i < levelRequirements.Count; i++)
+            {
+                if (experience < levelRequirements[i].ExperienceRequired)
+                {
+                    return levelRequirements[i].Level - 1;
+                }
+            }
+
+            return levelRequirements.Last().Level;
         }
     }
 }

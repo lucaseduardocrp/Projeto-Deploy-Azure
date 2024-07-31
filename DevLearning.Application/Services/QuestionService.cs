@@ -12,35 +12,47 @@ namespace DevLearning.Application.Services
         private readonly ICourseRepository _courseRepository;
         private readonly IUserRepository _userRepository;
         private readonly IMapper _mapper;
+        private readonly IUserService _userService;
 
         public QuestionService(IQuestionRepository questionRepository, IUserRepository userRepository,
-           ICourseRepository courseRepository, IMapper mapper)
+           ICourseRepository courseRepository, IMapper mapper, IUserService userService)
         {
             _questionRepository = questionRepository;
             _courseRepository = courseRepository;
             _userRepository = userRepository;
+            _userService = userService;
             _mapper = mapper;
         }
 
-        public async Task<bool> AnswerQuestion(int userId, int questionId, string answer)
+        public async Task<AnswerQuestionResponseDto> AnswerQuestion(int questionId, int userId, int answerId)
         {
             var question = await _questionRepository.GetQuestionById(questionId) ??
                 throw new Exception("Question not found");
 
-            var correctAnswer = question.Answers.FirstOrDefault(a => a.Correct)
+            var answer = question.Answers.FirstOrDefault(answer => answer.Id == answerId)
                 ?? throw new Exception("Answer not found");
 
-            var isCorrect = correctAnswer.Answer.Equals(answer, StringComparison.OrdinalIgnoreCase);
+            var isCorrect = answer.Correct;
 
             if (isCorrect)
             {
                 var user = await _userRepository.GetById(userId);
+
                 user.Experience += 10;
-                user.Score += 10;
+                user.Score += 50;
+                
                 await _userRepository.Update(user);
+
+                await _userService.UserLevel(user.Id);
             }
 
-            return isCorrect;
+            var response = new AnswerQuestionResponseDto
+            {
+                Message = isCorrect ? "Congratulations, you got the answer right" : "You got the answer wrong",
+                Correct = isCorrect,
+            };
+
+            return response;
         }
 
         public async Task Create(QuestionDto questionDto)
