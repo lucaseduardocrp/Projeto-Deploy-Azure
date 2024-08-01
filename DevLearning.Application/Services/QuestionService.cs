@@ -33,14 +33,18 @@ namespace DevLearning.Application.Services
 
             var isCorrect = answer.Correct;
 
+            var user = await _userRepository.GetById(userId);
+
             if (isCorrect)
             {
-                var user = await _userRepository.GetById(userId);
-
                 user.Experience += 10;
                 user.Score += 50;
 
                 await _userRepository.Update(user);
+            }
+            else
+            {
+                user.PlayChances--;
             }
 
             var response = new AnswerQuestionResponseDto

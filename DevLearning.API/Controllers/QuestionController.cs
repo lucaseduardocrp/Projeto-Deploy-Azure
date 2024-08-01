@@ -76,6 +76,10 @@ namespace DevLearning.API.Controllers
         [ProducesResponseType<AnswerQuestionResponseDto>(Status200OK)]
         public async Task<IActionResult> Post(int id, [FromBody] AnswerQuestionRequestDto answerQuestionRequestDto)
         {
+            var user = await _userService.GetById(answerQuestionRequestDto.UserId);
+
+            if (user.PlayChances <= 0) return BadRequest("You dont have life left to play");
+       
             var result = await _questionService.AnswerQuestion(id, answerQuestionRequestDto.UserId,
                 answerQuestionRequestDto.AnswerId);
 
