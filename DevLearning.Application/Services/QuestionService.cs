@@ -12,15 +12,13 @@ namespace DevLearning.Application.Services
         private readonly ICourseRepository _courseRepository;
         private readonly IUserRepository _userRepository;
         private readonly IMapper _mapper;
-        private readonly IUserService _userService;
 
         public QuestionService(IQuestionRepository questionRepository, IUserRepository userRepository,
-           ICourseRepository courseRepository, IMapper mapper, IUserService userService)
+           ICourseRepository courseRepository, IMapper mapper)
         {
             _questionRepository = questionRepository;
             _courseRepository = courseRepository;
             _userRepository = userRepository;
-            _userService = userService;
             _mapper = mapper;
         }
 
@@ -40,10 +38,8 @@ namespace DevLearning.Application.Services
 
                 user.Experience += 10;
                 user.Score += 50;
-                
-                await _userRepository.Update(user);
 
-                await _userService.UserLevel(user.Id);
+                await _userRepository.Update(user);
             }
 
             var response = new AnswerQuestionResponseDto

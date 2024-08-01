@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DevLearning.API")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+28ced2bc1bb1de00ba3640e225705d69209b0982")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+af88c09942fad4638247ce4585749d0cec0901a0")]
 [assembly: System.Reflection.AssemblyProductAttribute("DevLearning.API")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DevLearning.API")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
