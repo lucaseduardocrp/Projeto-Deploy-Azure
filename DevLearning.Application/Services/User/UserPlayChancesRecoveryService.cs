@@ -13,16 +13,11 @@ public class UserPlayChancesRecoveryService : IHostedService, IDisposable
 
     public Task StartAsync(CancellationToken cancellationToken)
     {
-        _timer = new Timer(RecoveryPlayChancesCallback!, null, TimeSpan.Zero, TimeSpan.FromMinutes(30));
+        _timer = new Timer(RecoveryPlayChances!, null, TimeSpan.Zero, TimeSpan.FromMinutes(30));
         return Task.CompletedTask;
     }
 
-    private async void RecoveryPlayChancesCallback(object state)
-    {
-        await RecoveryPlayChances();
-    }
-
-    private async Task RecoveryPlayChances()
+    private async void RecoveryPlayChances(object state)
     {
         var userRepository = _userRepositoryFactory.CreateRepository();
         var users = await userRepository.GetUsers();
