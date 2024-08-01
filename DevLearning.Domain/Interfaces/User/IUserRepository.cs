@@ -1,7 +1,7 @@
 ﻿using DevLearning.Domain.Entities;
 using System.Linq.Expressions;
 
-namespace DevLearning.Domain.Interfaces
+namespace DevLearning.Domain.Interfaces.User
 {
     public interface IUserRepository
     {
@@ -11,6 +11,7 @@ namespace DevLearning.Domain.Interfaces
         Task<UserEntity> GetByEmail(string email);
         Task<UserEntity> Create(UserEntity userEntity);
         Task<UserEntity> Update(UserEntity userEntity);
-        Task<UserEntity> Delete(UserEntity userEntity);
+        Task UpdateUsers(IEnumerable<UserEntity> userEntity);
+        Task<UserEntity> Delete(UserEntity users);
     }
 }

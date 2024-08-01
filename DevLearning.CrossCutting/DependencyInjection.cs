@@ -1,11 +1,14 @@
 ﻿using DevLearning.Application.Interfaces;
 using DevLearning.Application.Mappings;
 using DevLearning.Application.Services;
+using DevLearning.Application.Services.User;
 using DevLearning.Domain.Account;
 using DevLearning.Domain.Interfaces;
+using DevLearning.Domain.Interfaces.User;
 using DevLearning.Infrastructure.Context;
 using DevLearning.Infrastructure.Identity;
 using DevLearning.Infrastructure.Repositories;
+using DevLearning.Infrastructure.Repositories.User;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -36,6 +39,9 @@ namespace DevLearning.CrossCutting.IoC
             services.AddScoped<IRankingService, RankingService>();
             services.AddScoped<IUserService, UserService>();
             services.AddScoped<IAuthenticate, AuthenticateService>();
+
+            services.AddSingleton<IUserRepositoryFactory, UserRepositoryFactory>();
+            services.AddHostedService<UserPlayChancesRecoveryService>();
 
             services.AddAutoMapper(typeof(DomainToDtoMappingProfile));
 

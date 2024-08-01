@@ -3,6 +3,7 @@ using DevLearning.Application.DTOs;
 using DevLearning.Application.Interfaces;
 using DevLearning.Domain.Entities;
 using DevLearning.Domain.Interfaces;
+using DevLearning.Domain.Interfaces.User;
 
 namespace DevLearning.Application.Services
 {

@@ -3,11 +3,11 @@ using DevLearning.API.Models;
 using DevLearning.Application.DTOs.User;
 using DevLearning.Application.Interfaces;
 using DevLearning.Domain.Entities;
-using DevLearning.Domain.Interfaces;
+using DevLearning.Domain.Interfaces.User;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace DevLearning.Application.Services
+namespace DevLearning.Application.Services.User
 {
     public class UserService : IUserService
     {
@@ -78,7 +78,7 @@ namespace DevLearning.Application.Services
             return _mapper.Map<UserDto>(userEntity);
         }
 
-        public static List<UserLevelRequirementDto> GenerateLevelRequirements(int maxLevel, int baseExperience)
+        private static List<UserLevelRequirementDto> GenerateLevelRequirements(int maxLevel, int baseExperience)
         {
             var levelRequirements = new List<UserLevelRequirementDto>();
 
@@ -96,7 +96,7 @@ namespace DevLearning.Application.Services
             return levelRequirements;
         }
 
-        public int CalculateLevel(int experience)
+        private int CalculateLevel(int experience)
         {
             var levelRequirements = GenerateLevelRequirements(50, 300);
 

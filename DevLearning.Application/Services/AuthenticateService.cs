@@ -1,7 +1,7 @@
 ﻿using DevLearning.CrossCutting.IoC.Utils;
 using DevLearning.Domain.Account;
 using DevLearning.Domain.Entities;
-using DevLearning.Domain.Interfaces;
+using DevLearning.Domain.Interfaces.User;
 using Microsoft.Extensions.Configuration;
 using System.Security.Cryptography;
 using System.Text;

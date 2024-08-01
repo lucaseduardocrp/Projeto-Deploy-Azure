@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DevLearning.CrossCutting.Utils")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7bb5cc4ac775f04fc31396fab11b669c9aae1e4c")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8bd90a9833a5eeab388e63f2eb894b5b83f23b42")]
 [assembly: System.Reflection.AssemblyProductAttribute("DevLearning.CrossCutting.Utils")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DevLearning.CrossCutting.Utils")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
