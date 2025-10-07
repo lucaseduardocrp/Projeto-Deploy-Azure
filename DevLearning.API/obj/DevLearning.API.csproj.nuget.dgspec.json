@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Dev\\DevLearning\\DevLearning.API\\DevLearning.API.csproj": {}
+    "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.API\\DevLearning.API.csproj": {}
   },
   "projects": {
-    "C:\\Dev\\DevLearning\\DevLearning.API\\DevLearning.API.csproj": {
+    "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.API\\DevLearning.API.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Dev\\DevLearning\\DevLearning.API\\DevLearning.API.csproj",
+        "projectUniqueName": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.API\\DevLearning.API.csproj",
         "projectName": "DevLearning.API",
-        "projectPath": "C:\\Dev\\DevLearning\\DevLearning.API\\DevLearning.API.csproj",
-        "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "C:\\Dev\\DevLearning\\DevLearning.API\\obj\\",
+        "projectPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.API\\DevLearning.API.csproj",
+        "packagesPath": "C:\\Users\\lucas\\.nuget\\packages\\",
+        "outputPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.API\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\lucas\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,15 +26,14 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Dev\\DevLearning\\DevLearning.CrossCutting\\DevLearning.CrossCutting.IoC.csproj": {
-                "projectPath": "C:\\Dev\\DevLearning\\DevLearning.CrossCutting\\DevLearning.CrossCutting.IoC.csproj"
+              "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.CrossCutting\\DevLearning.CrossCutting.IoC.csproj": {
+                "projectPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.CrossCutting\\DevLearning.CrossCutting.IoC.csproj"
               }
             }
           }
@@ -48,7 +47,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.200"
       },
       "frameworks": {
         "net8.0": {
@@ -78,24 +78,24 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.303/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Dev\\DevLearning\\DevLearning.Application\\DevLearning.Application.csproj": {
+    "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Application\\DevLearning.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Dev\\DevLearning\\DevLearning.Application\\DevLearning.Application.csproj",
+        "projectUniqueName": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Application\\DevLearning.Application.csproj",
         "projectName": "DevLearning.Application",
-        "projectPath": "C:\\Dev\\DevLearning\\DevLearning.Application\\DevLearning.Application.csproj",
-        "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "C:\\Dev\\DevLearning\\DevLearning.Application\\obj\\",
+        "projectPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Application\\DevLearning.Application.csproj",
+        "packagesPath": "C:\\Users\\lucas\\.nuget\\packages\\",
+        "outputPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Application\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\lucas\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -104,18 +104,17 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Dev\\DevLearning\\DevLearning.CrossCutting.Utils\\DevLearning.CrossCutting.Utils.csproj": {
-                "projectPath": "C:\\Dev\\DevLearning\\DevLearning.CrossCutting.Utils\\DevLearning.CrossCutting.Utils.csproj"
+              "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.CrossCutting.Utils\\DevLearning.CrossCutting.Utils.csproj": {
+                "projectPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.CrossCutting.Utils\\DevLearning.CrossCutting.Utils.csproj"
               },
-              "C:\\Dev\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj": {
-                "projectPath": "C:\\Dev\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj"
+              "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj": {
+                "projectPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj"
               }
             }
           }
@@ -129,7 +128,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.200"
       },
       "frameworks": {
         "net8.0": {
@@ -164,24 +164,24 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.303/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Dev\\DevLearning\\DevLearning.CrossCutting.Utils\\DevLearning.CrossCutting.Utils.csproj": {
+    "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.CrossCutting.Utils\\DevLearning.CrossCutting.Utils.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Dev\\DevLearning\\DevLearning.CrossCutting.Utils\\DevLearning.CrossCutting.Utils.csproj",
+        "projectUniqueName": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.CrossCutting.Utils\\DevLearning.CrossCutting.Utils.csproj",
         "projectName": "DevLearning.CrossCutting.Utils",
-        "projectPath": "C:\\Dev\\DevLearning\\DevLearning.CrossCutting.Utils\\DevLearning.CrossCutting.Utils.csproj",
-        "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "C:\\Dev\\DevLearning\\DevLearning.CrossCutting.Utils\\obj\\",
+        "projectPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.CrossCutting.Utils\\DevLearning.CrossCutting.Utils.csproj",
+        "packagesPath": "C:\\Users\\lucas\\.nuget\\packages\\",
+        "outputPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.CrossCutting.Utils\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\lucas\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -190,7 +190,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -208,7 +207,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.200"
       },
       "frameworks": {
         "net8.0": {
@@ -239,24 +239,24 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.303/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Dev\\DevLearning\\DevLearning.CrossCutting\\DevLearning.CrossCutting.IoC.csproj": {
+    "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.CrossCutting\\DevLearning.CrossCutting.IoC.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Dev\\DevLearning\\DevLearning.CrossCutting\\DevLearning.CrossCutting.IoC.csproj",
+        "projectUniqueName": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.CrossCutting\\DevLearning.CrossCutting.IoC.csproj",
         "projectName": "DevLearning.CrossCutting.IoC",
-        "projectPath": "C:\\Dev\\DevLearning\\DevLearning.CrossCutting\\DevLearning.CrossCutting.IoC.csproj",
-        "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "C:\\Dev\\DevLearning\\DevLearning.CrossCutting\\obj\\",
+        "projectPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.CrossCutting\\DevLearning.CrossCutting.IoC.csproj",
+        "packagesPath": "C:\\Users\\lucas\\.nuget\\packages\\",
+        "outputPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.CrossCutting\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\lucas\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -265,21 +265,20 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Dev\\DevLearning\\DevLearning.Application\\DevLearning.Application.csproj": {
-                "projectPath": "C:\\Dev\\DevLearning\\DevLearning.Application\\DevLearning.Application.csproj"
+              "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Application\\DevLearning.Application.csproj": {
+                "projectPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Application\\DevLearning.Application.csproj"
               },
-              "C:\\Dev\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj": {
-                "projectPath": "C:\\Dev\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj"
+              "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj": {
+                "projectPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj"
               },
-              "C:\\Dev\\DevLearning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj": {
-                "projectPath": "C:\\Dev\\DevLearning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj"
+              "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj": {
+                "projectPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj"
               }
             }
           }
@@ -293,7 +292,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.200"
       },
       "frameworks": {
         "net8.0": {
@@ -332,24 +332,24 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.303/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Dev\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj": {
+    "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Dev\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj",
+        "projectUniqueName": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj",
         "projectName": "DevLearning.Domain",
-        "projectPath": "C:\\Dev\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj",
-        "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "C:\\Dev\\DevLearning\\DevLearning.Domain\\obj\\",
+        "projectPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj",
+        "packagesPath": "C:\\Users\\lucas\\.nuget\\packages\\",
+        "outputPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\lucas\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -358,7 +358,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -376,7 +375,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.200"
       },
       "frameworks": {
         "net8.0": {
@@ -397,24 +397,24 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.303/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Dev\\DevLearning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj": {
+    "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Dev\\DevLearning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj",
+        "projectUniqueName": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj",
         "projectName": "DevLearning.Infrastructure",
-        "projectPath": "C:\\Dev\\DevLearning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj",
-        "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "C:\\Dev\\DevLearning\\DevLearning.Infrastructure\\obj\\",
+        "projectPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Infrastructure\\DevLearning.Infrastructure.csproj",
+        "packagesPath": "C:\\Users\\lucas\\.nuget\\packages\\",
+        "outputPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\lucas\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -423,15 +423,14 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "C:\\Dev\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj": {
-                "projectPath": "C:\\Dev\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj"
+              "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj": {
+                "projectPath": "D:\\Development\\Projects\\DevLearning\\DevLearning\\DevLearning.Domain\\DevLearning.Domain.csproj"
               }
             }
           }
@@ -445,7 +444,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.200"
       },
       "frameworks": {
         "net8.0": {
@@ -488,7 +488,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.303/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.201/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

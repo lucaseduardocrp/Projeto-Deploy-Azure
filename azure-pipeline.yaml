@@ -1,0 +1,26 @@
+trigger:
+  - main
+
+pool:
+  vmImage: "ubuntu-latest"
+
+steps:
+  - task: UseNode@2
+    inputs:
+      versionSpec: "16.x"
+    displayName: "Use Node.js 16.x"
+
+  - script: |
+      npm install
+    displayName: "Restore dependencies"
+
+  - script: |
+      npm run build
+    displayName: "Build project"
+
+  - task: AzureWebApp@1
+    inputs:
+      azureSubscription: "<Your Azure Subscription>"
+      appName: "<Your App Name>"
+      package: "$(System.DefaultWorkingDirectory)/<Path to your build output>"
+    displayName: "Deploy to Azure Web App"
